@@ -1,0 +1,18 @@
+{
+  "Version": 1,
+  "Checks": {
+    "Headers": true,
+    "Kazakhstan": false,
+    "IgnoreCase": true,
+    "IgnoreSpaces": true,
+    "Fuzzy": true,
+    "Anomalies": true,
+    "DateOrder": "auto",
+    "DecimalSeparator": "auto",
+    "Rules": [],
+    "Weights": {}
+  },
+  "Steps": [
+    { "Action": "safe", "Enabled": true }
+  ]
+}

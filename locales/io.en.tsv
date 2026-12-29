@@ -1,0 +1,26 @@
+io.reindex	Missing ZIP index. Only complete local records were scanned.
+io.corrupt	Missing or damaged part {0}. Review all extracted rows.
+io.macro	Macros detected. Only data export is supported.
+io.orphan	Worksheet {0} has no known name. Temporary name {1}.
+io.nothing	No rows could be recovered.
+io.connections	Workbook connections were found and left unopened.
+io.properties	Metadata may include personal information in {0}.
+io.links	External links found ({0}). None were followed.
+io.comments	Parts with comments or notes ({0}).
+io.objects	Embedded objects found ({0}).
+io.signed	Signed package. Export data separately to avoid invalidating the signature.
+io.protected	Protection detected. Direct changes are disabled.
+io.recovered	Recovered sheet {0} has {1} row positions and {2} nonempty values. Data may be missing.
+io.chart	Chart sheet {0} is excluded from the data grid.
+io.lost	{0} has {1} missing shared strings. Cells left blank.
+io.merged	Merged ranges on sheet {0} ({1}). Blank cells may be intentional.
+io.name	Check for duplicate or invalid worksheet names.
+io.split	XLSX worksheet limit exceeded. Split the table or export CSV.
+io.layout	Layout changed. Use data export to create a new workbook.
+io.changed	The original changed on disk. Reopen before saving.
+io.mismatch	Export verification failed at {0} {1}.
+io.formula	Editing formulas in place is disabled.
+io.long	A cell exceeds the XLSX limit of 32,767 characters.
+io.ods	ODS data import only. Formatting and objects will not be exported.
+io.json	Expected flat JSON rows, all arrays or all objects with unique keys.
+io.nulls	JSON null values are represented as blank cells.

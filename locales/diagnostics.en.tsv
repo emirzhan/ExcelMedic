@@ -1,0 +1,102 @@
+dx.capacity	Analysis exceeds the memory budget. Split the data or disable missing-value and duplicate checks.
+dx.manual	Review only
+dx.low	Low risk. Only outer spaces change.
+dx.review	Check meaning and format before applying.
+dx.protected	Protected workbooks cannot be edited.
+dx.stale	The data or edits changed. Scan again.
+op.eq	Equals
+op.ne	Does not equal
+op.gt	Greater than
+op.ge	Greater than or equal
+op.lt	Less than
+op.le	Less than or equal
+op.contains	Contains
+op.lacks	Does not contain
+op.starts	Starts with
+op.ends	Ends with
+op.empty	Empty
+op.required	Required
+op.unique	Unique
+op.regex	Regular expression
+op.in	In list
+op.notin	Outside list
+op.between	Within range
+op.integer	Whole number
+op.sequence	Step of +1
+op.noOverlap	Periods do not overlap
+dx.EmptySheet	Sheet has no cells
+advice.EmptySheet	Check that this is the intended sheet.
+dx.HeaderMissing	Missing column name
+advice.HeaderMissing	Name the column or disable headers.
+dx.HeaderDuplicate	Repeated column name
+advice.HeaderDuplicate	Use column numbers or rename the columns.
+dx.KeyMissing	Key column is missing
+advice.KeyMissing	Choose key columns present on every sheet.
+dx.Whitespace	Only whitespace
+advice.Whitespace	Decide whether this field is missing.
+dx.NullLiteral	Possible missing-value marker
+advice.NullLiteral	Check the marker against the source.
+dx.EmptyRow	Empty row
+advice.EmptyRow	Check for a separator between groups.
+dx.EmptyCell	Missing value
+advice.EmptyCell	Check the source before filling this cell.
+dx.EmptyColumn	No data in column
+advice.EmptyColumn	Check the layout before removing this column.
+dx.MixedTypes	Mixed column types
+advice.MixedTypes	Check the expected type and source locale.
+dx.ExcelDate	Unusual Excel date serial
+advice.ExcelDate	Check the date system. Day 60 in the 1900 system is fictitious.
+dx.Precision	Precision at risk
+advice.Precision	Check the source. Lost digits cannot be inferred.
+dx.Spaces	Whitespace or nonprinting characters
+advice.Spaces	Review spaces and line breaks in the normalized text.
+dx.Scripts	Latin and Cyrillic in one word
+advice.Scripts	Check similar letters manually, especially in names.
+dx.AmbiguousDate	Day and month order unclear
+advice.AmbiguousDate	Select DMY or MDY before conversion.
+dx.InvalidDate	Impossible date or time
+advice.InvalidDate	Check field order, month, day and time.
+dx.DateText	Nonstandard text date
+advice.DateText	Review and use YYYY-MM-DD text.
+dx.AmbiguousNumber	Ambiguous separator
+advice.AmbiguousNumber	Choose the source decimal separator.
+dx.NumberText	Possible number stored as text
+advice.NumberText	Verify units and digits. Currency markers are removed and percentages become fractions.
+dx.Outlier	Outside the 1.5 IQR fences
+advice.Outlier	Check units. The outlier may be genuine.
+dx.FormulaError	Stored calculation error
+advice.FormulaError	Check the original formula arguments and references.
+dx.FormulaBlank	Formula appears to return empty text
+advice.FormulaBlank	Verify after recalculation in a trusted editor.
+dx.FormulaCache	No cached formula result
+advice.FormulaCache	The cell contains a formula. Recalculation is needed.
+dx.BrokenRef	Formula contains #REF!
+advice.BrokenRef	Check the intended range in an earlier version.
+dx.ExternalRef	Possible external link
+advice.ExternalRef	Verify the source before allowing updates.
+dx.MissingSheet	Unknown sheet reference
+advice.MissingSheet	Check the sheet name and reference syntax.
+dx.Circular	Possible self-reference
+advice.Circular	Check the cell address and iteration settings.
+dx.FormulaGap	Break in a formula pattern
+advice.FormulaGap	Check the suggested pattern against the row purpose. No formula is inserted.
+dx.Duplicate	Repeated row
+advice.Duplicate	Compare all fields and references before deletion.
+dx.DuplicateKey	Repeated key
+advice.DuplicateKey	Compare other fields and resolve conflicts.
+dx.Similar	Possible match after normalization
+advice.Similar	Review manually. Automatic removal is disabled.
+dx.Iin	IIN format or check digit
+advice.Iin	Verify all 12 digits. This check does not establish identity.
+dx.Bin	Review BIN structure
+advice.Bin	Check 12 digits, month, type and subdivision. The check digit is unverified.
+dx.Iban	Kazakhstan IBAN format or checksum
+advice.Iban	Verify 20 characters against a bank document.
+dx.Phone	Unusual phone format
+advice.Phone	Check the 10 national digits and prefix.
+dx.RuleConfig	Rule could not be evaluated
+advice.RuleConfig	Check column names, operator and arguments.
+dx.RuleFailed	Rule failed
+advice.RuleFailed	Compare the data with the indicated rule and format.
+dx.RuleTimeout	Pattern check timed out
+advice.RuleTimeout	Check incomplete. Simplify the regular expression.

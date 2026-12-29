@@ -1,0 +1,207 @@
+ui.home	Home
+ui.workspace	Workspace
+ui.tools	Tools
+ui.open	Open file
+ui.scan	Diagnostics
+ui.data	Data
+ui.clean	Clean data
+ui.rules	Validation rules
+ui.tables	File tools
+ui.recovery	Excel recovery
+ui.recipes	Workflows
+ui.reports	Reports
+ui.settings	Settings
+ui.offline	Processed locally
+ui.history	History
+ui.export	Save a copy
+ui.originalSafe	Your original stays unchanged
+ui.privacy	Files stay on this computer. No uploads or telemetry.
+ui.remember	Remember recent file paths on this computer
+ui.language	Interface language
+ui.theme	Theme
+ui.system	System
+ui.light	Light
+ui.dark	Dark
+ui.zoom	Zoom
+ui.undo	Undo
+ui.redo	Redo
+ui.cancel	Cancel
+ui.cancelled	Operation cancelled
+ui.close	Close
+ui.apply	Apply
+ui.copy	Copy
+ui.preview	Preview
+ui.add	Add
+ui.remove	Remove
+ui.reset	Restore original
+ui.original	Original workbook
+ui.scanning	Checking your file…
+ui.saving	Saving and verifying…
+ui.saved	Copy saved
+ui.supported	Supported files
+ui.discard	Discard unsaved changes?
+ui.exists	File already exists. Choose a new name.
+ui.wrongFormat	The extension must match the selected format.
+ui.denied	Access denied. Check file and folder permissions.
+ui.badInput	Could not process the data. Check the format and import options.
+ui.badRecipe	Invalid workflow or unsupported operation.
+ui.noSheet	No readable sheets.
+ui.tagline	Find and fix spreadsheet errors in seconds
+ui.drop	Drop a file here to check it
+ui.folder	Open folder
+ui.quick	Quick start
+ui.demo	Try an example
+ui.demoNote	Explore a sample with duplicates, gaps and formula errors.
+ui.demoMissing	Install the samples from the examples folder.
+ui.toolsNote	Compare, merge, split and convert tables.
+ui.recipeNote	Save a sequence of steps and reuse it with new files.
+ui.resume	Resume last scan   ·   {0}/100   ·   {1} findings
+ui.recent	Recent files
+ui.encoding	CSV and TSV encoding
+ui.auto	Auto
+ui.delimiter	Field delimiter
+ui.nextFile	Applies to files opened later in this session.
+ui.sheets	sheets
+ui.rows	rows
+ui.cols	columns
+ui.filled	filled cells
+ui.checked	Cells inspected
+ui.issues	Findings
+ui.score	Quality score
+ui.fixable	Suggested fixes · {0}
+ui.passport	File details
+ui.objects	Styles {0}   ·   Images {1}   ·   Styled blanks {2}
+ui.hidden	Hidden rows {0}, columns {1}
+ui.group	Category
+ui.sheet	Sheet
+ui.cell	Cell
+ui.level	Severity
+ui.explain	Finding
+ui.before	Before
+ui.after	After
+ui.advice	Suggestion
+ui.type	Type
+ui.changed	Changes
+ui.levels	All levels
+ui.all	All categories
+ui.search	Search
+ui.none	No findings match your filters.
+ui.goto	Go to cell
+ui.critical	Critical
+ui.error	Error
+ui.warning	Warning
+ui.suspect	Suspect
+ui.tip	Tip
+ui.info	Info
+ui.text	Text
+ui.number	Numbers
+ui.date	Dates
+ui.duplicate	Duplicates
+ui.missing	Missing values
+ui.formula	Formulas
+ui.rule	Rule
+ui.anomaly	Anomalies
+ui.header	Headers
+ui.method	Score is 100 minus the rounded-up sum of finding weights per cell, floored at zero. It uses sheet rectangles and enabled checks.
+ui.limits	The score cannot establish correctness. Formulas are not recalculated. Hidden content checks are partial.
+ui.fixAll	Fix all…
+ui.safe	Safe clean
+ui.recommended	Recommended
+ui.expert	Expert mode
+ui.selection	Selected fixes
+ui.edit	Edit cell
+ui.asText	New value as text
+ui.selectCell	Select a cell to see its value or formula.
+ui.locked	Cannot edit a formula or protected document.
+ui.noFix	No applicable changes.
+ui.summary	Cells {0:N0}   ·   Rows {1:N0}   ·   Sheets {2}   ·   Findings {3} → {4}
+ui.sample	First {0:N0} coordinate differences shown. A report with values includes the full log.
+ui.review	Review meaning, types and row order. Only the working copy changes.
+ui.format	Format
+ui.oneSheet	Sheet for single-table formats
+ui.dataOnly	Build a data-only workbook
+ui.loss	Rebuilding drops styles, macros, signatures, links, charts and objects. Formulas become text. Hidden values may become visible.
+ui.retain	The XLSX copy retains other parts, including external links and hidden data. Recalculate formulas in an editor.
+ui.flatWarn	Only the selected sheet is exported, without formatting or objects. Formulas become text. CSV and TSV prefix risky values with an apostrophe.
+ui.chooseDest	Choose destination
+ui.reportNow	Save a report too?
+ui.include	Include names, values and file details
+ui.privateReport	Names and source values are excluded by default. Review full reports before sharing.
+ui.modes	Choose a cleaning mode
+ui.safeNote	Review and trim outer spaces.
+ui.recNote	Review proposed text, number and date fixes.
+ui.expertNote	Choose operations and columns.
+ui.textNote	Case, spaces, replacement and extraction.
+ui.dupNote	Keep the first, last or most complete row by key.
+ui.missingNote	Fill gaps or remove blank rows and columns.
+ui.numberDate	Numbers and dates
+ui.numberNote	Set date order and decimal separator.
+ui.anonym	Masking
+ui.anonNote	Mask values or replace them with codes. Check the result for remaining disclosures.
+ui.dict	Dictionaries
+ui.dictNote	Standardise spellings with a list of pairs.
+ui.focus	Explore findings
+ui.compare	Compare
+ui.compareNote	Compare versions by key or position and view the differences as a table.
+ui.merge	Merge
+ui.mergeNote	Append files or sheets, or join two tables by key.
+ui.split	Split
+ui.splitNote	Create sheets by row count, value or month.
+ui.convert	Convert
+ui.convertNote	Export a workbook or a single sheet in another format.
+ui.batchNote	Apply a workflow to files in a folder.
+ui.recoverNote	Extract readable records from a damaged workbook.
+ui.optimize	Optimise
+ui.optNote	Recompress the original XLSX with all parts. Size may increase.
+ui.passNote	Inspect structure, hidden rows, sheets and objects.
+ui.firstOpen	Open the source table first, then choose a tool.
+ui.size	Bytes before and after · {0:N0} → {1:N0}. Reduction {2:F2}%.
+ui.joinWarn	Repeated keys can increase the row count. The same repeated key on both sides is blocked.
+ui.other	Choose files
+ui.thisBook	All sheets in this workbook
+ui.allFolder	Current book and files from a folder
+ui.source	Source
+ui.methodLabel	Operation
+ui.columns	Column numbers separated by commas, e.g. 1,3
+ui.keysNote	Leave blank to compare by position or join on the first column.
+ui.secondSheet	Sheet number in the second workbook, starting at 1
+ui.case	Ignore case
+ui.spaces	Ignore spaces
+ui.trace	Include source file, sheet and row
+ui.tolerance	Numeric tolerance
+ui.chunk	Rows per sheet excluding the header
+ui.column	Column number
+ui.sheetNumber	Sheet number, starting at 1
+ui.colsNote	Blank selects all columns. Masking and filling require explicit columns.
+ui.find	Find text or splitting delimiter
+ui.value	Replacement, value, pairs or joining delimiter
+ui.allSheets	All sheets
+ui.headers	First row contains headers
+ui.dictionaryHelp	Use one pair per line, with a tab between original and replacement. Save the dictionary in a workflow.
+ui.kazakhstan	Kazakhstan checks
+ui.fuzzy	Find possible matches
+ui.across	Match records across sheets
+ui.iqr	Detect outliers with the interquartile range
+ui.keyCols	Duplicate keys, e.g. 1,3. Blank uses the whole row
+ui.decimal	Decimal separator
+ui.weights	Severity weights from 0 to 100, six comma-separated values
+ui.ruleList	Custom rules
+ui.ruleColumn	Header or column number such as #1
+ui.condition	Condition
+ui.ruleValue	Value or column reference, e.g. @Date
+ui.logic	OR group. Groups combine with AND
+ui.invert	Negate condition
+ui.ruleHelp	Separate lists and ranges with a vertical bar. For overlaps separate the end column and group column the same way.
+ui.rulesSave	Save your rules under Workflows to use them again.
+ui.recipeHelp	Steps run from top to bottom. Select a step to move or disable it.
+ui.toggle	Enable / disable
+ui.load	Load JSON
+ui.saveRecipe	Save JSON
+ui.recipeFile	Workflow and rules
+ui.recipeWarning	Review imported steps. A workflow file may contain your values and dictionaries.
+ui.toStep	Through selection
+ui.batch	Batch processing
+ui.keep	Keep in session
+ui.emptyFolder	No supported files in this folder.
+ui.stop	Stop on first error
+ui.batchWarning	Active steps will run without individual previews. Test them on one file first. Results and reports go to a new subfolder.

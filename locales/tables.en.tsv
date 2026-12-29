@@ -1,0 +1,93 @@
+table.unionall	Append all rows
+table.union	Append distinct rows
+table.inner	Matching rows only
+table.left	All left rows and right matches
+table.right	All right rows and left matches
+table.full	All rows from both sides
+table.anti	Unmatched left rows
+table.rows	By row count
+table.value	By column value
+table.month	By month
+table.upper	Uppercase
+table.lower	Lowercase
+table.capitalize	Capitalize first letter
+table.trim	Trim outer whitespace
+table.clean	Clean spaces and line breaks
+table.replace	Find and replace
+table.regex	Replace by regular expression
+table.dictionary	Apply a replacement dictionary
+table.numbers	Extract first number
+table.email	Extract first email
+table.phone	Extract first phone number
+table.date	Extract first date
+table.splittext	Split text into columns
+table.jointext	Combine text in a new column
+table.mask	Mask part of each value
+table.alias	Replace with aliases
+table.clear	Clear values
+table.fill	Fill with a fixed value
+table.down	Fill down
+table.up	Fill up
+table.mean	Fill with the mean
+table.median	Fill with the median
+table.mode	Fill with the mode
+table.emptyrows	Remove empty rows
+table.emptycols	Remove empty columns
+table.dedupe	Keep first copy
+table.last	Keep last copy
+table.fullest	Keep most complete copy
+table.merged	Merged
+table.compare	Comparison
+table.file	Source file
+table.sheet	Source sheet
+table.row	Source row
+table.part	Part {0}
+table.empty	Empty
+table.joined	Combined text
+table.change	Change
+table.oldRow	Old row
+table.newRow	New row
+table.column	Column
+table.old	Before
+table.new	After
+table.oldType	Old type
+table.newType	New type
+table.oldFormula	Old formula
+table.newFormula	New formula
+table.changed	Cell changed
+table.header	Header changed
+table.removedColumn	Column removed
+table.addedColumn	Column added
+table.removed	Row removed
+table.added	Row added
+table.same	Equal in common columns
+table.total	Sum mismatch
+table.text	Text
+table.boolean	Boolean
+table.number	Number
+table.dateType	Date
+table.error	Error
+table.noSheet	The sheet is missing from this workbook.
+table.noData	There is not enough data for this operation.
+table.badColumns	List existing column numbers from 1, separated by commas, without duplicates.
+table.badHeaders	Each column needs a distinct nonempty first-row header without a formula.
+table.missingKey	A key column is missing in the second table. Check the headers.
+table.badOperation	Unknown operation.
+table.needTwo	Choose exactly two tables for a key join.
+table.many	A key repeats on both sides. Joining would multiply rows. Refine the key or review duplicates.
+table.badDate	Cannot determine a month. Check blanks and dates. Try 2025-04-30, 30.04.2025 or 2025-04.
+table.mixedCalendars	The tables use different Excel date systems (1900 and 1904). Convert date serials to ISO date text before combining or comparing them.
+table.badSize	Rows per part must be positive.
+table.oneColumn	This operation requires one column.
+table.twoColumns	This operation requires at least two columns.
+table.badTolerance	Tolerance cannot be negative.
+table.ambiguous	A key is blank or repeated. Refine the key or compare by row number.
+table.badDictionary	Use one unique pair per line. Separate the original and the replacement with a tab.
+table.needFind	Enter a search string or separator.
+table.unsafeRegex	Full input, prefix and suffix substitutions are disabled. Use capture groups.
+table.largeText	Output too large. Narrow the operation.
+table.needValue	Enter a value to fill missing cells.
+table.notNumeric	Mean and median require plain numbers without grouping or leading zeros.
+table.tiedMode	Several values tie for the mode. Choose a value manually.
+table.protected	Cannot transform a signed or protected workbook.
+table.formulaPrivacy	Selected columns have formulas or errors. Review them before masking data.

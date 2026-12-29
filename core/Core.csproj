@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(OS)'=='Windows_NT'">net48;net10.0</TargetFrameworks>
+    <AssemblyName>ExcelMedic.Core</AssemblyName>
+    <RootNamespace>ExcelMedic</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)'=='net48'">
+    <Reference Include="System.IO.Compression"/>
+    <Reference Include="System.IO.Compression.FileSystem"/>
+    <Reference Include="System.Xml.Linq"/>
+    <Reference Include="System.Runtime.Serialization"/>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../locales/*.tsv" WithCulture="false" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
