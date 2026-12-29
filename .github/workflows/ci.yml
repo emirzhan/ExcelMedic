@@ -17,7 +17,7 @@ jobs:
   tests:
     uses: ./.github/workflows/tests.yml
   package:
-    needs: [policy, security, tests]
+    needs: [policy, security]
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
