@@ -1,0 +1,47 @@
+name: Publish preview
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing annotated preview tag on the selected commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  policy:
+    uses: ./.github/workflows/licenses.yml
+  security:
+    uses: ./.github/workflows/security.yml
+  tests:
+    uses: ./.github/workflows/tests.yml
+  publish:
+    needs: [policy, security, tests]
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Verify version, test installation and generate assets
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          $version = ([xml](Get-Content Directory.Build.props -Raw)).Project.PropertyGroup.Version
+          if ($env:TAG -cne "v$version" -or $env:TAG -notmatch '^v[0-9.]+-preview\.[0-9]+$') { throw 'Incorrect preview tag' }
+          if ((git rev-list -1 "refs/tags/$env:TAG") -ne $env:GITHUB_SHA) { throw 'Tag mismatch' }
+          ./scripts/build.ps1 -Package -InstallTest
+      - name: Publish verified assets as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          $assets = Get-ChildItem -LiteralPath dist -File | Select-Object -ExpandProperty FullName
+          gh release create $env:TAG --verify-tag --prerelease --title "ExcelMedic $env:TAG" --notes-file docs/release-notes.md @assets

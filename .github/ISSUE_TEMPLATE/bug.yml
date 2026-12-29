@@ -1,0 +1,16 @@
+name: Report a problem
+description: Describe a reproducible failure with synthetic data.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: ExcelMedic version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected versus actual result
+      description: Do not include confidential files, real records, local paths or credentials. Report security issues privately.
+    validations:
+      required: true

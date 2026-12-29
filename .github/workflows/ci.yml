@@ -1,0 +1,45 @@
+name: Verify ExcelMedic
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  policy:
+    uses: ./.github/workflows/licenses.yml
+  security:
+    uses: ./.github/workflows/security.yml
+  tests:
+    uses: ./.github/workflows/tests.yml
+  package:
+    needs: [policy, security, tests]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Build unsigned distributions and run GUI smoke test
+        run: ./scripts/build.ps1 -Package
+      - name: Verify C# formatting
+        run: dotnet format whitespace ExcelMedic.slnx --no-restore --verify-no-changes
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: excelmedic-windows
+          path: |
+            dist/*.exe
+            dist/*.msi
+            dist/*.zip
+            dist/*.json
+            dist/*.md
+            dist/*.txt
+          if-no-files-found: error
+          retention-days: 3

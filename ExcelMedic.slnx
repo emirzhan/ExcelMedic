@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="core/Core.csproj" />
+  <Project Path="desktop/Desktop.csproj" />
+  <Project Path="cli/Cli.csproj" />
+  <Project Path="tests/Tests.csproj" />
+  <Project Path="benchmarks/Benchmarks.csproj" />
+</Solution>
