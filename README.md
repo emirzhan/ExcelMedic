@@ -16,13 +16,13 @@ Check a spreadsheet, jump to cells that need attention and review each proposed 
 
 The desktop app targets **Windows 10 version 1903 or later and Windows 11, x64**, with .NET Framework 4.8 or a compatible update. No developer tools are needed to run the Windows build. The interface is available in English, Russian and Kazakh.
 
-When the [preview assets](https://github.com/emirzhan/ExcelMedic/releases/tag/v0.1.0-preview.1) are available, choose one package. The EXE and MSI are **unsigned**. Check the download source and compare its SHA-256 hash with the corresponding entry in `SHA256SUMS.txt`. Keep Windows security protections enabled.
+Choose one [preview package](https://github.com/emirzhan/ExcelMedic/releases/tag/v0.1.0-preview.1). The EXE and MSI are **unsigned**. Check the download source and compare its SHA-256 hash with the corresponding entry in `SHA256SUMS.txt`. Keep Windows security protections enabled.
 
 | Package | How to use it |
 |---|---|
-| `ExcelMedic-Setup-Windows-x64.exe` | Run the installer for the current user, then open ExcelMedic from Start. |
-| `ExcelMedic-Windows-x64.msi` | Install the same application directly with Windows Installer. |
-| `ExcelMedic-Portable-Windows-x64.zip` | Extract the entire archive and launch `ExcelMedic.exe`. Keep the DLL and examples alongside it. |
+| [ExcelMedic-Setup-Windows-x64.exe](https://github.com/emirzhan/ExcelMedic/releases/download/v0.1.0-preview.1/ExcelMedic-Setup-Windows-x64.exe) | Run the installer for the current user, then open ExcelMedic from Start. |
+| [ExcelMedic-Windows-x64.msi](https://github.com/emirzhan/ExcelMedic/releases/download/v0.1.0-preview.1/ExcelMedic-Windows-x64.msi) | Install the same application directly with Windows Installer. |
+| [ExcelMedic-Portable-Windows-x64.zip](https://github.com/emirzhan/ExcelMedic/releases/download/v0.1.0-preview.1/ExcelMedic-Portable-Windows-x64.zip) | Extract the entire archive and launch `ExcelMedic.exe`. Keep the DLL and examples alongside it. |
 
 For example, run `Get-FileHash .\ExcelMedic-Setup-Windows-x64.exe -Algorithm SHA256` in PowerShell. [Installation and removal](docs/installation.md) · [Troubleshooting](docs/troubleshooting.md)
 

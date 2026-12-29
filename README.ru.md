@@ -16,13 +16,13 @@
 
 Настольное приложение рассчитано на **Windows 10 версии 1903 и новее и Windows 11, x64**, с .NET Framework 4.8 или совместимым обновлением. Для запуска готовой сборки инструменты разработки не нужны. Интерфейс доступен на русском, казахском и английском языках.
 
-Когда появятся [файлы предварительного выпуска](https://github.com/emirzhan/ExcelMedic/releases/tag/v0.1.0-preview.1), выберите один вариант. У EXE и MSI **нет цифровой подписи**. Проверьте источник загрузки и сравните SHA-256 файла с записью в `SHA256SUMS.txt`. Не отключайте средства защиты Windows.
+Выберите один из [файлов предварительного выпуска](https://github.com/emirzhan/ExcelMedic/releases/tag/v0.1.0-preview.1). У EXE и MSI **нет цифровой подписи**. Проверьте источник загрузки и сравните SHA-256 файла с записью в `SHA256SUMS.txt`. Не отключайте средства защиты Windows.
 
 | Файл | Как запустить |
 |---|---|
-| `ExcelMedic-Setup-Windows-x64.exe` | Установите программу для текущего пользователя. Откройте ExcelMedic из меню «Пуск». |
-| `ExcelMedic-Windows-x64.msi` | Установите ту же программу через службу «Установщик Windows». |
-| `ExcelMedic-Portable-Windows-x64.zip` | Распакуйте архив целиком и откройте `ExcelMedic.exe`. Оставьте рядом библиотеку DLL и папку с примерами. |
+| [ExcelMedic-Setup-Windows-x64.exe](https://github.com/emirzhan/ExcelMedic/releases/download/v0.1.0-preview.1/ExcelMedic-Setup-Windows-x64.exe) | Установите программу для текущего пользователя. Откройте ExcelMedic из меню «Пуск». |
+| [ExcelMedic-Windows-x64.msi](https://github.com/emirzhan/ExcelMedic/releases/download/v0.1.0-preview.1/ExcelMedic-Windows-x64.msi) | Установите ту же программу через службу «Установщик Windows». |
+| [ExcelMedic-Portable-Windows-x64.zip](https://github.com/emirzhan/ExcelMedic/releases/download/v0.1.0-preview.1/ExcelMedic-Portable-Windows-x64.zip) | Распакуйте архив целиком и откройте `ExcelMedic.exe`. Оставьте рядом библиотеку DLL и папку с примерами. |
 
 Пример проверки в PowerShell — `Get-FileHash .\ExcelMedic-Setup-Windows-x64.exe -Algorithm SHA256`. [Установка и удаление](docs/installation.md) · [Устранение неполадок](docs/troubleshooting.md)
 

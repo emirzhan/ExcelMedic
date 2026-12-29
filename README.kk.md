@@ -16,13 +16,13 @@
 
 Қолданба **Windows 10 жүйесінің 1903 және одан кейінгі нұсқаларына және Windows 11 жүйесіне, x64** арналған. .NET Framework 4.8 немесе онымен үйлесімді жаңарту қажет. Дайын жинақты іске қосу үшін бағдарламалау құралдарын орнатудың қажеті жоқ. Интерфейс қазақ, орыс және ағылшын тілдерінде қолжетімді.
 
-[Алдын ала нұсқаның файлдары](https://github.com/emirzhan/ExcelMedic/releases/tag/v0.1.0-preview.1) қолжетімді болғанда, бір пакетті таңдаңыз. EXE және MSI файлдарында **цифрлық қолтаңба жоқ**. Файлды қайдан жүктегеніңізді тексеріп, оның SHA-256 бақылау сомасын `SHA256SUMS.txt` ішіндегі мәнмен салыстырыңыз. Windows қорғанысын өшірмеңіз.
+[Алдын ала нұсқадан](https://github.com/emirzhan/ExcelMedic/releases/tag/v0.1.0-preview.1) бір пакетті таңдаңыз. EXE және MSI файлдарында **цифрлық қолтаңба жоқ**. Файлды қайдан жүктегеніңізді тексеріп, оның SHA-256 бақылау сомасын `SHA256SUMS.txt` ішіндегі мәнмен салыстырыңыз. Windows қорғанысын өшірмеңіз.
 
 | Файл | Қолдану жолы |
 |---|---|
-| `ExcelMedic-Setup-Windows-x64.exe` | Қолданбаны ағымдағы пайдаланушы үшін орнатыңыз. ExcelMedic қолданбасын «Бастау» мәзірінен ашыңыз. |
-| `ExcelMedic-Windows-x64.msi` | Сол қолданбаны Windows Installer арқылы тікелей орнатыңыз. |
-| `ExcelMedic-Portable-Windows-x64.zip` | Архивті толық шығарып, `ExcelMedic.exe` файлын іске қосыңыз. DLL кітапханасы мен мысалдар қалтасын сол жерде қалдырыңыз. |
+| [ExcelMedic-Setup-Windows-x64.exe](https://github.com/emirzhan/ExcelMedic/releases/download/v0.1.0-preview.1/ExcelMedic-Setup-Windows-x64.exe) | Қолданбаны ағымдағы пайдаланушы үшін орнатыңыз. ExcelMedic қолданбасын «Бастау» мәзірінен ашыңыз. |
+| [ExcelMedic-Windows-x64.msi](https://github.com/emirzhan/ExcelMedic/releases/download/v0.1.0-preview.1/ExcelMedic-Windows-x64.msi) | Сол қолданбаны Windows Installer арқылы тікелей орнатыңыз. |
+| [ExcelMedic-Portable-Windows-x64.zip](https://github.com/emirzhan/ExcelMedic/releases/download/v0.1.0-preview.1/ExcelMedic-Portable-Windows-x64.zip) | Архивті толық шығарып, `ExcelMedic.exe` файлын іске қосыңыз. DLL кітапханасы мен мысалдар қалтасын сол жерде қалдырыңыз. |
 
 PowerShell арқылы тексеру мысалы — `Get-FileHash .\ExcelMedic-Setup-Windows-x64.exe -Algorithm SHA256`. [Орнату және жою](docs/installation.md) · [Ақауларды жою](docs/troubleshooting.md)
 
