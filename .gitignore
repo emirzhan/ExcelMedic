@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+*.tmp
+dist/
+out/
+.cache/
+*.pfx
+.env
+.DS_Store
+Thumbs.db

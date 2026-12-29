@@ -1,0 +1,171 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "excelmedic",
+      "name": "ExcelMedic",
+      "version": "0.1.0-preview.1",
+      "description": "Windows release composition, excluding unbundled system components and build tools",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "excelmedic:platform",
+        "value": "Windows x64, .NET Framework 4.8 or compatible update"
+      },
+      {
+        "name": "excelmedic:installation",
+        "value": "Windows Installer, system provided"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "desktop",
+      "name": "ExcelMedic.exe",
+      "version": "0.1.0-preview.1",
+      "description": "Windows x64 desktop client",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "cli",
+      "name": "excelmedic-cli",
+      "version": "0.1.0-preview.1",
+      "description": "Console client",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "core",
+      "name": "ExcelMedic.Core.dll",
+      "version": "0.1.0-preview.1",
+      "description": "Local processing engine and embedded translations",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "msi",
+      "name": "ExcelMedic-Windows-x64.msi",
+      "version": "0.1.0-preview.1",
+      "description": "Project-authored user installation package",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "setup",
+      "name": "ExcelMedic-Setup-Windows-x64.exe",
+      "version": "0.1.0-preview.1",
+      "description": "Project-authored launcher for the embedded MSI",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "icon",
+      "name": "ExcelMedic.ico",
+      "version": "0.1.0-preview.1",
+      "description": "Original application artwork",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b165bb1553f38c29af8a36a34065bf72843e580af5766ae253b1bc8485b3b81"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "excelmedic",
+      "dependsOn": [
+        "desktop",
+        "cli",
+        "setup",
+        "msi"
+      ]
+    },
+    {
+      "ref": "desktop",
+      "dependsOn": [
+        "core",
+        "icon"
+      ]
+    },
+    {
+      "ref": "cli",
+      "dependsOn": [
+        "core"
+      ]
+    },
+    {
+      "ref": "core",
+      "dependsOn": []
+    },
+    {
+      "ref": "setup",
+      "dependsOn": [
+        "msi",
+        "icon"
+      ]
+    },
+    {
+      "ref": "msi",
+      "dependsOn": [
+        "desktop",
+        "cli",
+        "core"
+      ]
+    },
+    {
+      "ref": "icon",
+      "dependsOn": []
+    }
+  ]
+}
