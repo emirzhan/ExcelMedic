@@ -127,6 +127,12 @@ public partial class MainWindow : Window
         if (!remember) recent.Clear();
         Preferences(); ApplyTheme(); Render();
     }
+    long rowsRead, rowsTotal;
+    void ScanProgress(long done, long total)
+    {
+        Interlocked.Exchange(ref rowsTotal, total);
+        Interlocked.Exchange(ref rowsRead, done);
+    }
     async Task<bool> Run(string label, Action<CancellationToken> action)
     {
         if (work != null) return false;
@@ -135,7 +141,17 @@ public partial class MainWindow : Window
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
         Elapsed.Text = ""; TaskLabel.Text = label; CancelWork.Content = U("cancel");
         Busy.Visibility = Visibility.Visible; Shell.IsEnabled = false;
-        timer.Tick += (_, _) => Elapsed.Text = watch.Elapsed.ToString(@"hh\:mm\:ss");
+        ScanProgress(0, 0);
+        Meter.IsIndeterminate = true;
+        timer.Tick += (_, _) =>
+        {
+            long total = Interlocked.Read(ref rowsTotal), done = Interlocked.Read(ref rowsRead);
+            Elapsed.Text = watch.Elapsed.ToString(@"hh\:mm\:ss");
+            if (total <= 0) return;
+            Meter.IsIndeterminate = done >= total;
+            Meter.Value = Math.Min(100, 100d * done / total);
+            Elapsed.Text += $"    ·    {done:N0} / {total:N0} {U("rows")}";
+        };
         timer.Start();
         try { await Task.Run(() => action(work.Token)); return !closing; }
         catch (OperationCanceledException) { Status.Text = U("cancelled"); }
@@ -178,7 +194,7 @@ public partial class MainWindow : Window
         {
             next = Files.Open(path, t, recovery, inEncoding, inSeparator);
             if (next.Sheets.Count == 0) throw new InvalidDataException(U("noSheet"));
-            result = Doctor.Scan(next, recipe.Checks, t);
+            result = Doctor.Scan(next, recipe.Checks, t, ScanProgress);
         })) return;
         session = new Session(next); scan = result; sheetIndex = 0; category = ""; dirty = false; view = "scan";
         if (!CaptureMode)
@@ -259,4 +275,3 @@ public partial class MainWindow : Window
         view = key; category = ""; Render();
     }
 }
-

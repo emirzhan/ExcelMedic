@@ -40,16 +40,22 @@ public partial class MainWindow
             LanguageCode("en"); Width = 1000; Height = 690; theme = "light"; ApplyTheme(); Show("clean"); await Shot("clean-en");
             Width = 1240; Height = 800; zoom = 1.25; ApplyTheme(); Show("scan"); await Shot("zoom-en");
             // Exercise the actual preview dialog and its commit path in a nested modal dispatcher.
-            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
-            timer.Tick += (_, _) =>
+            async Task Review(bool accept)
             {
-                var d = Application.Current.Windows.OfType<Form>().FirstOrDefault();
-                if (d == null) return;
-                timer.Stop();
-                d.DialogResult = d.Title.EndsWith(U("preview"), StringComparison.Ordinal);
-            };
-            timer.Start(); Fix(true);
-            while (work != null || timer.IsEnabled) await Task.Delay(40);
+                var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
+                timer.Tick += (_, _) =>
+                {
+                    var d = Application.Current.Windows.OfType<Form>().FirstOrDefault();
+                    if (d == null) return;
+                    timer.Stop();
+                    d.DialogResult = accept && d.Title.EndsWith(U("preview"), StringComparison.Ordinal);
+                };
+                timer.Start(); Fix(true);
+                while (work != null || timer.IsEnabled) await Task.Delay(40);
+            }
+            await Review(false);
+            if (session.CanUndo || scan.Issues.Count != 20) throw new InvalidOperationException("Cancel mutated the book.");
+            await Review(true);
             if (!session.CanUndo || scan.Issues.Count != 17) throw new InvalidOperationException("Preview not applied.");
             var b = Current;
             session.Undo(); if (session.Current != session.Original) throw new InvalidOperationException();

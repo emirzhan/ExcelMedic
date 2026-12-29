@@ -71,7 +71,7 @@ public sealed class Recipe
     public Book Preview(Book original, CancellationToken token = default, Action<string> progress = null)
     {
         Validate();
-        var book = original.Copy();
+        var book = original.Copy(token);
         foreach (var step in Steps.Where(s => s.Enabled))
         {
             token.ThrowIfCancellationRequested();
@@ -153,6 +153,7 @@ public sealed class Session
     public Book Current => revisions[position].book;
     public bool CanUndo => position > 0;
     public bool CanRedo => position < revisions.Count - 1;
+    public Book Target(int direction) => revisions[direction == 0 ? 0 : position + Math.Sign(direction)].book;
     public IEnumerable<string> Journal => revisions.Take(position + 1).Select(e => e.label);
     public void Commit(Book book, string label)
     {

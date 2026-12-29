@@ -215,7 +215,8 @@ public partial class MainWindow
     {
         var d = new Form(this, U("passport"), 650);
         var info = new FileInfo(session.Original.Source);
-        d.Note(info.Name + "   ·   " + info.Length.ToString("N0") + " B   ·   " + (Current.EncodingName ?? "OOXML / XML") + "  " + Current.Delimiter.ToString().Trim('\0'));
+        d.Note(info.Name + "   ·   " + (info.Exists ? info.Length.ToString("N0") + " B" : "—") + "   ·   " +
+            (Current.EncodingName ?? Path.GetExtension(info.Name).TrimStart('.').ToUpperInvariant()) + "  " + Current.Delimiter.ToString().Trim('\0'));
         d.Note(U("objects", Current.Styles, Current.Images, Current.BlankStyled));
         foreach (var s in Current.Sheets)
             d.Note($"{s.Name}  ·  {s.Rows.Count:N0} × {s.Width:N0}    {s.State}    " + U("hidden", s.Rows.Count(r => r.Hidden), s.HiddenColumns.Count));

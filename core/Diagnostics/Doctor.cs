@@ -74,16 +74,17 @@ namespace ExcelMedic
             ["info"] = 0
         };
 
-        public static Diagnosis Scan(Book book, Options options = null, CancellationToken token = default)
+        public static Diagnosis Scan(Book book, Options options = null, CancellationToken token = default,
+            Action<long, long> progress = null)
         {
-            var scan = new Inspector(book, options ?? new Options(), token);
+            var scan = new Inspector(book, options ?? new Options(), token, progress);
             return scan.Inspect();
         }
 
         // Applied only to the working copy. Refuse stale previews before changing any cells.
         public static void Apply(Book book, IEnumerable<Issue> issues, CancellationToken token = default)
         {
-            if (book.Protected) throw new InvalidOperationException(T("dx.protected"));
+            if (book.Protected || book.Signed) throw new InvalidOperationException(T("dx.protected"));
             var edits = new List<Issue>();
             var seen = new HashSet<(int sheet, int row, int col)>();
             foreach (var item in issues)
@@ -112,6 +113,9 @@ namespace ExcelMedic
             readonly Book book;
             readonly Options options;
             readonly CancellationToken token;
+            readonly Action<long, long> progress;
+            readonly long totalRows;
+            long finishedRows;
             readonly Diagnosis result = new Diagnosis();
             readonly HashSet<string> disabled;
             readonly int first;
@@ -132,11 +136,13 @@ namespace ExcelMedic
             bool[] ids;
             string[] headers;
 
-            public Inspector(Book book, Options options, CancellationToken token)
+            public Inspector(Book book, Options options, CancellationToken token, Action<long, long> progress)
             {
                 this.book = book ?? throw new ArgumentNullException(nameof(book));
                 this.options = options;
                 this.token = token;
+                this.progress = progress;
+                totalRows = book.Sheets.Sum(s => (long)s.Rows.Count);
                 disabled = new HashSet<string>(options.Disabled ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
                 first = options.Headers ? 1 : 0;
             }
@@ -154,7 +160,7 @@ namespace ExcelMedic
                     before = info?.Formula == null ? row[c] : "=" + info.Formula;
                     if (sheet.HiddenColumns.Contains(c) || row.Hidden ||
                         (!string.IsNullOrEmpty(sheet.State) && sheet.State != "visible") ||
-                        info?.Formula != null || book.Protected || info?.Type == "e")
+                        info?.Formula != null || book.Protected || book.Signed || info?.Type == "e")
                         after = null;
                 }
                 result.Issues.Add(new Issue
@@ -190,11 +196,14 @@ namespace ExcelMedic
                     if (rows.Count == 0 || width == 0)
                     {
                         Add("EmptySheet", "header", "warning", 0, 0);
+                        finishedRows += rows.Count;
                         continue;
                     }
                     CheckColumns();
                     CheckRows();
                     CheckRules();
+                    finishedRows += rows.Count;
+                    progress?.Invoke(finishedRows, totalRows);
                 }
                 result.Score = result.Inspected == 0 ? 0 :
                     Math.Max(0, 100 - (int)Math.Min(100, Math.Ceiling((double)penalty / result.Inspected)));
@@ -227,6 +236,7 @@ namespace ExcelMedic
                 if (!options.AcrossSheets) ResetDuplicates();
                 for (int r = 0; r < rows.Count; r++)
                 {
+                    if ((r & 4095) == 0) progress?.Invoke(finishedRows + r, totalRows);
                     token.ThrowIfCancellationRequested();
                     var row = rows[r];
                     bool empty = true;

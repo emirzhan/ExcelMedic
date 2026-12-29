@@ -81,13 +81,12 @@ public partial class MainWindow
     }
     async void Move(int direction)
     {
+        var target = session.Target(direction);
+        Diagnosis result = null;
+        if (!await Run(U("scanning"), t => result = Doctor.Scan(target, recipe.Checks, t, ScanProgress))) return;
         if (direction == 0) session.Reset(); else if (direction < 0) session.Undo(); else session.Redo();
         sheetIndex = 0; category = ""; view = "scan";
-        Diagnosis result = null;
-        if (await Run(U("scanning"), t => result = Doctor.Scan(Current, recipe.Checks, t)))
-        { scan = result; dirty = session.CanUndo; Render(); }
-        else if (direction == 0) { scan = Doctor.Scan(Current, recipe.Checks); Render(); }
-        else if (direction < 0) session.Redo(); else session.Undo();
+        scan = result; dirty = session.CanUndo; Render();
     }
     void History()
     {
@@ -107,13 +106,13 @@ public partial class MainWindow
         var input = f.Add(Input(record.Data[col], true), "asText");
         if (!f.Ask("preview")) return;
         string value = input.Text;
-        Preview(U("edit"), t => { var b = Current.Copy(); b.Sheets[sheetIndex].Rows[record.Number - 1][col] = value; return b; });
+        Preview(U("edit"), t => { var b = Current.Copy(t); b.Sheets[sheetIndex].Rows[record.Number - 1][col] = value; return b; });
     }
     void Fix(bool safe, IEnumerable<Issue> items = null)
     {
         var changes = (items == null ? Recipe.Fixes(scan, safe) : items.Where(i => i.After != null)).ToList();
         if (changes.Count == 0) { MessageBox.Show(this, U("noFix")); return; }
-        Preview(U(safe ? "safe" : items != null ? "selection" : "recommended"), t => { var b = Current.Copy(); Doctor.Apply(b, changes, t); return b; });
+        Preview(U(safe ? "safe" : items != null ? "selection" : "recommended"), t => { var b = Current.Copy(t); Doctor.Apply(b, changes, t); return b; });
     }
     async void Preview(string label, Func<CancellationToken, Book> action, bool tableResult = false)
     {
@@ -124,7 +123,7 @@ public partial class MainWindow
         {
             next = action(t);
             if (next.Sheets.Count == 0) throw new InvalidDataException(U("noSheet"));
-            after = Doctor.Scan(next, recipe.Checks, t);
+            after = Doctor.Scan(next, recipe.Checks, t, ScanProgress);
             string last = null;
             foreach (var c in Change.Diff(Current, next, t))
             {
@@ -173,8 +172,40 @@ public partial class MainWindow
                 Tile("\uE74E", "convert", "convertNote", () => Require(SaveCopy)), Tile("\uE7B8", "folder", "batchNote", () => BatchDialog()),
                 Tile("\uE72C", "recovery", "recoverNote", () => Pick(true)), Tile("\uE8B8", "optimize", "optNote", () => Require(Optimize)),
                 Tile("\uE946", "passport", "passNote", () => Require(Passport)), Tile("\uE713", "encoding", "nextFile", ImportOptions)));
+        pane.Children.Add(Space(Btn(U("streamSplit"), SplitLarge, false, "\uE8C4"), bottom: 12));
         if (Current == null) AddAll(pane, Text(U("firstOpen"), 14, "Subtle", wrap: true), Space(Btn(U("open"), () => Pick(), true), top: 13));
         Page(pane);
+    }
+    async void SplitLarge()
+    {
+        var source = Choose("CSV / TSV|*.csv;*.tsv");
+        if (source == null) return;
+        var dialog = new Form(this, U("streamSplit"));
+        dialog.Note(Path.GetFileName(source));
+        dialog.Note(U("streamDetails"));
+        var size = dialog.Add(Input("100000"), "perFile");
+        if (!dialog.Ask("chooseDest")) return;
+        if (!long.TryParse(size.Text, out long n) || n <= 0)
+        {
+            MessageBox.Show(this, T("table.badSize"));
+            return;
+        }
+        var parent = Folder();
+        if (parent == null) return;
+        string directory = Path.Combine(parent, "ExcelMedic-parts-" + Guid.NewGuid().ToString("N").Substring(0, 10));
+        (long Parts, long Rows) result = default;
+        if (!await Run(U("streamSplit"), t =>
+        {
+            long last = 0;
+            result = Files.SplitDelimited(source, directory, n, t, (parts, rows) =>
+            {
+                if (rows - last < 4096) return;
+                last = rows;
+                Dispatcher.BeginInvoke(new Action(() => TaskLabel.Text = U("streamCount", parts, rows)));
+            });
+        })) return;
+        Status.Text = U("saved") + "  " + directory;
+        MessageBox.Show(this, U("streamCount", result.Parts, result.Rows) + "\n" + directory, "ExcelMedic");
     }
     async void Optimize()
     {
@@ -279,6 +310,6 @@ public partial class MainWindow
             IgnoreSpaces = space.IsChecked == true
         };
         if (add != null) add(new Step { Action = "transform", Parameters = p });
-        else Preview(T("table." + p.Operation), t => { var copy = Current.Copy(); Tables.Transform(copy, p, t); return copy; });
+        else Preview(T("table." + p.Operation), t => { var copy = Current.Copy(t); Tables.Transform(copy, p, t); return copy; });
     }
 }

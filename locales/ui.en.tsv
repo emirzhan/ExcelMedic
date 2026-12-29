@@ -205,3 +205,7 @@ ui.keep	Keep in session
 ui.emptyFolder	No supported files in this folder.
 ui.stop	Stop on first error
 ui.batchWarning	Active steps will run without individual previews. Test them on one file first. Results and reports go to a new subfolder.
+ui.streamSplit	Split a large CSV or TSV
+ui.streamDetails	The first record repeats as the header. Automatic input detection, UTF-8 BOM output. CSV uses commas. Risky fields receive an apostrophe. Completed parts remain on cancellation.
+ui.perFile	Data rows per file
+ui.streamCount	Files {0:N0}   ·   Rows {1:N0}

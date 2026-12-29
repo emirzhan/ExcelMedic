@@ -28,6 +28,7 @@ optimize INPUT.xlsx OUTPUT.xlsx
 compare OLD NEW.xlsx REPORT.xlsx [KEYS]
 merge FIRST SECOND RESULT.xlsx [unionall|union|inner|left|right|full|anti] [KEYS]
 split INPUT OUTPUT.xlsx ROWS_PER_SHEET
+stream-split INPUT.csv|INPUT.tsv NEW_DIR DATA_ROWS_PER_FILE
 stream INPUT.csv OUTPUT.csv [trim]
 Existing destinations are refused. Flat exports select one sheet. Rebuilt workbooks contain data only.
 Run and batch apply the supplied operations without interactive preview. Review the recipe first.");
@@ -43,6 +44,16 @@ Run and batch apply the supplied operations without interactive preview. Review 
                     var diagnosis = Doctor.Scan(book, Arg(3) == null ? new Options() : Recipe.Load(args[3]).Checks, token);
                     Report.Export(b, book, diagnosis, token: token);
                     Console.WriteLine($"{diagnosis.Score}/100 | {diagnosis.Issues.Count} findings | {diagnosis.Filled} filled");
+                    break;
+                case "stream-split":
+                    if (args.Length != 4 || !long.TryParse(args[3], out long size) || size < 1)
+                    {
+                        Console.Error.WriteLine("Expected a positive number of data rows per file.");
+                        return 2;
+                    }
+                    var chunks = Files.SplitDelimited(a, b, size, token,
+                        (part, rows) => Console.Error.WriteLine($"Part {part} verified | {rows} data rows"));
+                    Console.WriteLine($"{chunks.Parts} files | {chunks.Rows} data rows");
                     break;
                 case "stream":
                     long count = 0;

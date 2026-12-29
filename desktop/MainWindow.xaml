@@ -24,7 +24,7 @@
       <Border Width="406" Padding="27" Background="{DynamicResource Paper}" CornerRadius="15" VerticalAlignment="Center">
         <StackPanel>
           <TextBlock x:Name="TaskLabel" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
-          <ProgressBar Height="5" Foreground="#0CA88C" Margin="0,24,0,16" IsIndeterminate="True"/>
+          <ProgressBar x:Name="Meter" Height="5" Foreground="#0CA88C" Margin="0,24,0,16" IsIndeterminate="True"/>
           <TextBlock x:Name="Elapsed" Margin="0,0,0,18"/>
           <Button x:Name="CancelWork" HorizontalAlignment="Left"/>
         </StackPanel>

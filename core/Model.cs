@@ -4,6 +4,7 @@ using System.Linq;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Threading;
 
 namespace ExcelMedic;
 
@@ -56,10 +57,14 @@ public sealed class Sheet
     public HashSet<int> HiddenColumns = new();
     public Sheet(string name) => Name = name;
     public int Width => Rows.Count == 0 ? 0 : Rows.Max(r => r.Values.Length);
-    public Sheet Copy()
+    public Sheet Copy(CancellationToken token = default)
     {
         var copy = (Sheet)MemberwiseClone();
-        copy.Rows = Rows.ConvertAll(r => r.Copy());
+        copy.Rows = Rows.ConvertAll(r =>
+        {
+            token.ThrowIfCancellationRequested();
+            return r.Copy();
+        });
         copy.HiddenColumns = new HashSet<int>(HiddenColumns);
         return copy;
     }
@@ -74,10 +79,10 @@ public sealed class Book
     public List<Sheet> Sheets = new();
     public List<string> Notes = new();
 
-    public Book Copy()
+    public Book Copy(CancellationToken token = default)
     {
         var copy = (Book)MemberwiseClone();
-        copy.Sheets = Sheets.ConvertAll(s => s.Copy());
+        copy.Sheets = Sheets.ConvertAll(s => s.Copy(token));
         copy.Notes = new List<string>(Notes);
         return copy;
     }

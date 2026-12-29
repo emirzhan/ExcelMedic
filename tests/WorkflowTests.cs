@@ -37,6 +37,20 @@ static class WorkflowTests
             var content = "ID,City,Tag\r\n00001,  Sample City  , <script>private</script> \r\n00002,  Мектеп  ,NULL\r\n";
             File.WriteAllText(input, content, Encoding.UTF8);
             var book = Files.Open(input); var initial = Doctor.Scan(book);
+            long completed = -1, total = -1;
+            var multiple = book.Copy();
+            multiple.Sheets.Add(book.Sheets[0].Copy());
+            Doctor.Scan(multiple, progress: (done, size) =>
+            {
+                if (done < completed || done > size) throw new Exception("Scan progress out of order");
+                completed = done;
+                total = size;
+            });
+            Check(completed == 6 && completed == total, "Progress across sheets");
+            multiple.Signed = true;
+            Check(!Doctor.Scan(multiple).Issues.Any(i => i.After != null), "Signed document is read-only");
+            try { Doctor.Apply(multiple, initial.Issues); throw new Exception("Signed document modified"); }
+            catch (InvalidOperationException) { checks++; }
             var session = new Session(book);
             var recipe = new Recipe();
             recipe.Steps.Add(new Step { Action = "safe" });
@@ -52,6 +66,7 @@ static class WorkflowTests
             Check(!Change.Diff(next, recipe.Preview(next)).Any(), "Idempotent");
             Check(Change.Diff(book, next).Count() == 3, "Diff");
             session.Commit(next, "safe");
+            Check(session.Target(-1) == book && session.Current == next, "Non-mutating history preview");
             session.Undo(); Check(session.Current == book && session.CanRedo, "Undo");
             session.Redo(); Check(session.Current == next && session.CanUndo, "Redo");
             session.Reset(); session.Commit(next.Copy(), "new"); Check(!session.CanRedo, "Branch");
