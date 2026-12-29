@@ -21,8 +21,12 @@ function Test-CleanState {
     }
 }
 function Invoke-CheckedProcess([string]$File, [string]$Arguments) {
-    $p = Start-Process -FilePath $File -ArgumentList $Arguments -WindowStyle Hidden -PassThru -Wait
-    if ($p.ExitCode -ne 0) { throw "$([IO.Path]::GetFileName($File)) returned $($p.ExitCode)" }
+    $log = Join-Path $run ("process-" + [guid]::NewGuid().ToString('N') + ".log")
+    $p = Start-Process -FilePath $File -ArgumentList $Arguments -WindowStyle Hidden -PassThru -Wait -RedirectStandardError $log
+    if ($p.ExitCode -ne 0) {
+        Get-Content -LiteralPath $log
+        throw "$([IO.Path]::GetFileName($File)) returned $($p.ExitCode)"
+    }
 }
 function Test-Payload {
     if ((Get-TestProductState) -ne 5) { throw 'The test MSI was not registered.' }

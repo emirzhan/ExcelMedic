@@ -186,7 +186,8 @@ public partial class MainWindow : Window
         var path = Choose(recovery ? "Excel|*.xlsx;*.xlsm" : null);
         if (path != null) Open(path, recovery);
     }
-    async void Open(string path, bool recovery = false)
+    async void Open(string path, bool recovery = false) => await OpenAsync(path, recovery);
+    async Task OpenAsync(string path, bool recovery = false)
     {
         if (dirty && !Confirm("discard")) return;
         Book next = null; Diagnosis result = null;

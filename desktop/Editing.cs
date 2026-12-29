@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
@@ -108,13 +109,16 @@ public partial class MainWindow
         string value = input.Text;
         Preview(U("edit"), t => { var b = Current.Copy(t); b.Sheets[sheetIndex].Rows[record.Number - 1][col] = value; return b; });
     }
-    void Fix(bool safe, IEnumerable<Issue> items = null)
+    async void Fix(bool safe, IEnumerable<Issue> items = null) => await FixAsync(safe, items);
+    async Task FixAsync(bool safe, IEnumerable<Issue> items = null)
     {
         var changes = (items == null ? Recipe.Fixes(scan, safe) : items.Where(i => i.After != null)).ToList();
         if (changes.Count == 0) { MessageBox.Show(this, U("noFix")); return; }
-        Preview(U(safe ? "safe" : items != null ? "selection" : "recommended"), t => { var b = Current.Copy(t); Doctor.Apply(b, changes, t); return b; });
+        await PreviewAsync(U(safe ? "safe" : items != null ? "selection" : "recommended"), t => { var b = Current.Copy(t); Doctor.Apply(b, changes, t); return b; });
     }
-    async void Preview(string label, Func<CancellationToken, Book> action, bool tableResult = false)
+    async void Preview(string label, Func<CancellationToken, Book> action, bool tableResult = false) =>
+        await PreviewAsync(label, action, tableResult);
+    async Task PreviewAsync(string label, Func<CancellationToken, Book> action, bool tableResult = false)
     {
         Book next = null; Diagnosis after = null;
         long count = 0, rows = 0; var sheets = new HashSet<string>();

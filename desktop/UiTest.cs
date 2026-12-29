@@ -30,7 +30,9 @@ public partial class MainWindow
             Width = 1320; Height = 860;
             LanguageCode("ru"); theme = "light"; ApplyTheme(); Render(); await Shot("home");
             if (!File.Exists(Example)) throw new FileNotFoundException("Missing demo workbook");
-            Open(Example); while (work != null) await Task.Delay(50);
+            // The worker can finish before the dispatcher assigns Session and scan.
+            // Await the full UI operation instead of polling the activity indicator.
+            await OpenAsync(Example);
             if (scan == null || scan.Issues.Count == 0) throw new InvalidOperationException("No demo findings");
             await Shot("diagnostics");
             Jump(scan.Issues.First());
@@ -50,8 +52,9 @@ public partial class MainWindow
                     timer.Stop();
                     d.DialogResult = accept && d.Title.EndsWith(U("preview"), StringComparison.Ordinal);
                 };
-                timer.Start(); Fix(true);
-                while (work != null || timer.IsEnabled) await Task.Delay(40);
+                timer.Start();
+                try { await FixAsync(true); }
+                finally { timer.Stop(); }
             }
             await Review(false);
             if (session.CanUndo || scan.Issues.Count != 20) throw new InvalidOperationException("Cancel mutated the book.");
